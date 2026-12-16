@@ -1,0 +1,42 @@
+---
+import { phones, emails, telegram, address, mapUrl, socials } from "../data/site";
+---
+<section id="contacts" class="contacts" data-rec="R-002,S-R005,W-002" aria-labelledby="contacts-title">
+  <div class="container contacts__grid">
+    <div class="contacts__head">
+      <h2 id="contacts-title">Забронювати котедж або свято</h2>
+      <p>Назвіть дати телефоном або в Telegram. Онлайн-оплати немає — домовляємося напряму.</p>
+      <div class="contacts__cta">
+        <a class="btn btn--lake" href={`tel:${phones[0].tel}`}>Подзвонити</a>
+        <a class="btn btn--line-light" href={telegram.url}>Написати в Telegram</a>
+      </div>
+    </div>
+    <div class="contacts__list">
+      <div class="cgroup">
+        <h3>Телефони</h3>
+        <ul>
+          {phones.map((p) => <li><span class="k">Тел.:</span> <a class="ln nw" href={`tel:${p.tel}`}>{p.label}</a></li>)}
+        </ul>
+      </div>
+      <div class="cgroup">
+        <h3>Написати</h3>
+        <ul>
+          <li><span class="k">Telegram:</span> <a class="ln" href={telegram.url}>{telegram.label}</a></li>
+          {emails.map((e) => <li><span class="k">E-mail:</span> <a class="ln" href={`mailto:${e}`}>{e}</a></li>)}
+        </ul>
+      </div>
+      <div class="cgroup">
+        <h3>Адреса і сезон</h3>
+        <p>{address}</p>
+        <p><a class="ln nw cgroup__map" href={mapUrl}>Відкрити на карті</a></p>
+        <p class="cgroup__note">З середини весни до середини осені. Кафе — до 21:00. Заселення 14:00, виселення 12:00.</p>
+      </div>
+      <div class="cgroup">
+        <h3>Соцмережі</h3>
+        <ul class="inline">
+          {socials.map((s) => <li><a class="ln" href={s.url}>{s.name}</a></li>)}
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>

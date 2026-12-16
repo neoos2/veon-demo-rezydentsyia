@@ -1,0 +1,53 @@
+/* Hallmark · shape: anchored one-pager, hero text over full-bleed photo strip · genre: atmospheric · theme: custom · job: book · idea: "Одна доба на Супої від 14:00 до 12:00, сторінка змінює час дня" · vibe: "тиша біля води, прохолодне світло, вечір"
+ * paper: #F1F4F2 · accent: #255827 · display: Geologica · body: Literata · hero: H1 і ціна над панорамою пірсу · nav: тонка шапка з якорями й телефоном · footer: нічний фон, контакти · imagery: client photos · signature: шкала годин 14:00→12:00 зі зміною дня на ніч
+ * axes: light/geometric-sans/brand-hue · posture: committed · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V4 · weakest: imagery (cottage photos are 1048 px, 2016), kept at native width inside the grid, never stretched */
+/* Client design tokens from design/concept.md (veon-concept: colors, fonts). */
+:root {
+  /* palette */
+  --paper: #F1F4F2;          /* day background */
+  --night: #0E2620;          /* night background, footer */
+  --ink: #14211A;            /* text on light */
+  --ink-2: #4A5A50;          /* secondary text on light */
+  --brand: #255827;          /* action, links, focus on light */
+  --lake: #4AB5E0;           /* horizon, hours and focus on dark only */
+  --white: #F9FBFA;          /* paper-tinted white */
+  --dusk: #1F3D33;           /* evening band, between brand and night */
+  --dawn: #E2ECEE;           /* morning band, cool light */
+  --ink-on-dark: #F1F4F2;
+  --ink-2-on-dark: #B7C7BE;
+  --line: rgba(20, 33, 26, .16);
+  --line-on-dark: rgba(241, 244, 242, .22);
+
+  --color-bg: var(--paper);
+  --color-text: var(--ink);
+  --color-accent: var(--brand);
+
+  /* type */
+  --font-display: "Geologica", system-ui, sans-serif;
+  --font-body: "Literata", Georgia, serif;
+  --fs-14: .875rem;
+  --fs-17: 1.0625rem;
+  --fs-21: 1.3125rem;
+  --fs-28: 1.75rem;
+  --fs-44: clamp(2rem, 1.4rem + 2.4vw, 2.75rem);
+  --fs-72: clamp(2.75rem, 1.6rem + 4.6vw, 4.5rem);
+  --fs-h1: clamp(2.5rem, 1.3rem + 5vw, 5.5rem);
+  --fs-hour: clamp(4rem, 1.5rem + 8vw, 9rem);
+
+  /* space (8-step rhythm) */
+  --s1: .5rem; --s2: 1rem; --s3: 1.5rem; --s4: 2.5rem; --s5: 4rem; --s6: 6.5rem; --s7: 10.5rem;
+  --gutter: 1.5rem;
+  --pad: 1.5rem;
+  --block: var(--s5);
+  --space: var(--pad);
+  --container: 1280px;
+  --header-h: 56px;
+
+  --radius: 4px;
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --dur: 500ms;
+}
+@media (min-width: 768px) { :root { --pad: 2.5rem; --block: var(--s6); } }
+@media (min-width: 1024px) { :root { --header-h: 72px; } }
+@media (min-width: 1440px) { :root { --pad: 5rem; } }

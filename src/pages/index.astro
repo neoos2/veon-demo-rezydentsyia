@@ -1,0 +1,59 @@
+---
+import Base from "../layouts/Base.astro";
+import Header from "../components/Header.astro";
+import Hero from "../components/Hero.astro";
+import Cottages from "../components/Cottages.astro";
+import Day from "../components/Day.astro";
+import Pier from "../components/Pier.astro";
+import Trip from "../components/Trip.astro";
+import Contacts from "../components/Contacts.astro";
+import Footer from "../components/Footer.astro";
+import MobileBar from "../components/MobileBar.astro";
+import { phones, emails, socials } from "../data/site";
+import "../styles/site.css";
+
+const title = "Резиденція — база відпочинку біля озера Супій, Яготин";
+const description = "8 котеджів на 10 га біля озера Супій, 98 км від Києва. 2900 грн за добу зі сніданком. Стайня, човни, лазня, зал на пірсі. Телефон і Telegram.";
+// Schema.org from veon/client.json (B-C001, B-C004–B-C008, company.contacts, socials).
+const ld = {
+  "@context": "https://schema.org",
+  "@type": "LodgingBusiness",
+  name: "Резиденція",
+  description,
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "вул. Дарницька, 82",
+    addressLocality: "Яготин",
+    addressRegion: "Київська область",
+    postalCode: "07700",
+    addressCountry: "UA",
+  },
+  telephone: phones.map((p) => p.tel),
+  email: emails[0],
+  priceRange: "2900 грн",
+  currenciesAccepted: "UAH",
+  checkinTime: "14:00",
+  checkoutTime: "12:00",
+  petsAllowed: true,
+  numberOfRooms: 8,
+  amenityFeature: [
+    { "@type": "LocationFeatureSpecification", name: "Wi-Fi", value: true },
+    { "@type": "LocationFeatureSpecification", name: "Кондиціонер", value: true },
+    { "@type": "LocationFeatureSpecification", name: "Сніданок включено", value: true },
+  ],
+  sameAs: socials.map((s) => s.url),
+};
+---
+<Base lang="uk" title={title} description={description} mainRec="SE-R001,SE-R002,SE-R003,W-005,W-006">
+  <script slot="head" type="application/ld+json" data-rec="R-005,S-R005" set:html={JSON.stringify(ld)} />
+  <Header slot="header" />
+  <Hero />
+  <Cottages />
+  <Day />
+  <Pier />
+  <Trip />
+  <Contacts />
+  <Footer slot="footer" />
+  <MobileBar slot="footer" />
+</Base>
+<script src="../scripts/motion.ts"></script>

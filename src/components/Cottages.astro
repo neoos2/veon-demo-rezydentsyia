@@ -1,0 +1,37 @@
+---
+import Pic from "./Pic.astro";
+import FutureLink from "./FutureLink.astro";
+import { soon } from "../data/site";
+---
+<section id="cottages" class="cot block" data-rec="R-003,W-004" aria-labelledby="cot-title">
+  <div class="container cot__grid">
+    <div class="cot__media">
+      <figure class="cot__pano">
+        <Pic name="cottages-water" alt="Ряд котеджів серед дерев на березі, вигляд з озера" sizes="(min-width: 1024px) 58vw, 100vw" />
+        <figcaption>Котеджі з боку озера</figcaption>
+      </figure>
+      <figure class="cot__row">
+        <Pic name="cottages-row" alt="Дерев’яні котеджі з ґанками вздовж алеї з ліхтарями" sizes="(min-width: 1024px) 40vw, 100vw" />
+        <figcaption>Алея між котеджами</figcaption>
+      </figure>
+    </div>
+    <div class="cot__text">
+      <h2 id="cot-title">Вісім котеджів уздовж берега</h2>
+      <p class="cot__lead">Кожен котедж — на чотирьох: дві спальні, вітальня з кухнею, санвузол, кондиціонер і Wi-Fi.</p>
+      <div class="cot__types">
+        <div class="type">
+          <h3>«Сімейний»</h3>
+          <p class="type__area"><span>28</span> м²</p>
+          <p class="type__meta">4 місця · 2900 грн / доба</p>
+        </div>
+        <div class="type">
+          <h3>«Стандарт»</h3>
+          <p class="type__area"><span>30</span> м²</p>
+          <p class="type__meta">4 місця · 2900 грн / доба</p>
+        </div>
+      </div>
+      <p class="cot__note">Поруч на території: кафе для сніданків, відкриті альтанки, СПА, стайня й тенісні корти.</p>
+      <FutureLink note={soon} class="fl-arrow">Усі котеджі</FutureLink>
+    </div>
+  </div>
+</section>

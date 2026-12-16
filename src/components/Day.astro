@@ -1,0 +1,94 @@
+---
+import Pic from "./Pic.astro";
+import FutureLink from "./FutureLink.astro";
+import { mainPhone, soon } from "../data/site";
+---
+<section id="day" class="day" data-rec="R-004,W-004" aria-labelledby="day-title" data-day>
+  <div class="container day__intro">
+    <h2 id="day-title">Від заселення до виселення</h2>
+    <p>Доба тут — від 14:00 до 12:00 наступного дня. Що в неї вміщується і скільки це коштує.</p>
+  </div>
+
+  <div class="phase phase--day" data-phase="day">
+    <div class="container phase__grid">
+      <p class="hour" aria-hidden="true"><span>14:00</span></p>
+      <div class="phase__body">
+        <h3><span class="visually-hidden">14:00. </span>Заселення і день біля води</h3>
+        <p class="phase__lead">Ключі від котеджу — з 14:00. Далі день на 10 гектарах: стайня з відкритим і закритим манежами, корти, мотузковий парк, контактний зоопарк.</p>
+        <ul class="rows">
+          <li class="row"><span class="row__n">Гребний човен</span><span class="row__p">100 грн</span><span class="row__u">за годину</span></li>
+          <li class="row"><span class="row__n">Тенісний корт</span><span class="row__p">300 грн</span><span class="row__u">за годину, ракетка — 50 грн/год</span></li>
+          <li class="row"><span class="row__n">Урок верхової їзди</span><span class="row__p">500 грн</span><span class="row__u">45 хвилин, цілорічно</span></li>
+          <li class="row row--free"><span class="row__n">Риболовля на озері</span><span class="row__u">для гостей, що проживають; снасті — свої</span></li>
+          <li class="row row--free"><span class="row__n">Мотузковий парк, контактний зоопарк, поле для міні-футболу</span><span class="row__u">на території</span></li>
+        </ul>
+      </div>
+      <div class="shots shots--day phase__shots" data-reveal>
+          <figure class="shot shot--wide"><Pic name="day-horse" alt="Вершник на гнідому коні серед квітучого саду" sizes="(min-width: 1024px) 40vw, 100vw" /><figcaption>Стайня</figcaption></figure>
+          <figure class="shot shot--wide"><Pic name="day-tennis" alt="Гра в теніс на ґрунтовому корті" sizes="(min-width: 1024px) 40vw, 100vw" /><figcaption>Тенісний корт</figcaption></figure>
+          <figure class="shot shot--tall"><Pic name="day-mouflon" alt="Муфлон із закрученими рогами в загоні" sizes="(min-width: 1024px) 20vw, 50vw" /><figcaption>Муфлони</figcaption></figure>
+          <figure class="shot shot--tall"><Pic name="day-deer" alt="Лань дивиться в камеру" sizes="(min-width: 1024px) 20vw, 50vw" /><figcaption>Лань</figcaption></figure>
+        </div>
+    </div>
+  </div>
+
+  <div class="phase phase--eve" data-phase="eve">
+    <div class="container phase__grid">
+      <p class="hour" aria-hidden="true"><span>21:00</span></p>
+      <div class="phase__body">
+        <h3><span class="visually-hidden">До 21:00. </span>Вечір: лазня, альтанка, кафе</h3>
+        <p class="phase__lead">Фінська сауна й хамам стоять на березі озера. Кафе з європейською кухнею працює до 21:00.</p>
+        <ul class="rows">
+          <li class="row"><span class="row__n">Сауна і хамам на березі</span><span class="row__p">4000 грн</span><span class="row__u">4 години, 10:00–21:00, за попереднім бронюванням</span></li>
+          <li class="row"><span class="row__n">Альтанка з каміном</span><span class="row__p">600 грн</span><span class="row__u">для гостей, що проживають</span></li>
+          <li class="row row--free"><span class="row__n">Кафе</span><span class="row__u">до 21:00</span></li>
+        </ul>
+        <p class="phase__links"><FutureLink note={soon} class="fl-arrow">СПА</FutureLink> <FutureLink note={soon} class="fl-arrow">Меню кафе</FutureLink></p>
+      </div>
+      <div class="shots shots--eve phase__shots" data-reveal>
+          <figure class="shot shot--wide"><Pic name="eve-sauna" alt="Дерев’яні полиці фінської сауни з теплим світлом" sizes="(min-width: 1024px) 34vw, 100vw" /><figcaption>Сауна</figcaption></figure>
+          <figure class="shot shot--wide"><Pic name="eve-table" alt="Троянда і два келихи червоного вина на столі кафе" sizes="(min-width: 1024px) 34vw, 100vw" /><figcaption>Кафе</figcaption></figure>
+        </div>
+    </div>
+  </div>
+
+  <div class="phase phase--night" data-phase="night">
+    <div class="container phase__grid">
+      <p class="hour hour--word" aria-hidden="true"><span>Ніч</span></p>
+      <div class="phase__body">
+        <h3>Ніч: тиша на десяти гектарах</h3>
+        <p class="phase__big">Фруктовий сад, два гектари лісу, власне озеро на 0,3 гектара — а за ним Супій, 1100 гектарів води.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="phase phase--dawn" data-phase="dawn">
+    <div class="container phase__grid">
+      <p class="hour" aria-hidden="true"><span>9:00</span></p>
+      <div class="phase__body">
+        <h3><span class="visually-hidden">9:00–11:00. </span>Ранок: сніданок у кафе</h3>
+        <ul class="rows">
+          <li class="row"><span class="row__n">Сніданок</span><span class="row__p">включено</span><span class="row__u">9:00–11:00, у ціні доби</span></li>
+        </ul>
+      </div>
+      <div class="shots shots--dawn phase__shots" data-reveal>
+          <figure class="shot shot--wide"><Pic name="morning-hall" alt="Зала кафе з диванами, столами й панорамними вікнами на озеро" sizes="(min-width: 1024px) 60vw, 100vw" /><figcaption>Зала кафе</figcaption></figure>
+        </div>
+    </div>
+  </div>
+
+  <div class="phase phase--noon" data-phase="noon">
+    <div class="container phase__grid">
+      <p class="hour" aria-hidden="true"><span>12:00</span></p>
+      <div class="phase__body">
+        <h3><span class="visually-hidden">12:00. </span>Виселення — або ще одна доба</h3>
+        <ul class="rows">
+          <li class="row"><span class="row__n">Ще одна доба</span><span class="row__p">2900 грн</span><span class="row__u">котедж на чотирьох, зі сніданком</span></li>
+        </ul>
+        <div class="phase__cta">
+          <a class="btn btn--solid" href={`tel:${mainPhone.tel}`}>Подзвонити</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

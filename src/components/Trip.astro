@@ -1,0 +1,23 @@
+---
+import Pic from "./Pic.astro";
+import { address, mapUrl } from "../data/site";
+---
+<section id="trip" class="trip block" data-rec="R-003" aria-labelledby="trip-title">
+  <div class="container trip__grid">
+    <div class="trip__text">
+      <h2 id="trip-title">Перед поїздкою</h2>
+      <dl class="terms">
+        <div><dt>Сезон</dt><dd>З середини весни до середини осені. Точні дати — за телефоном.</dd></div>
+        <div><dt>Заселення / виселення</dt><dd><span class="terms__n">14:00</span> / <span class="terms__n">12:00</span></dd></div>
+        <div><dt>Тварини</dt><dd>Малих порід — 200 грн за одну.</dd></div>
+        <div><dt>Купання</dt><dd>Купання й басейну на території немає.</dd></div>
+        <div><dt>Риболовля</dt><dd>Для гостей, що проживають. Снастей не видаємо — беріть свої.</dd></div>
+        <div><dt>Дорога</dt><dd>98 км трасою Київ–Харків, Яготин.<br />{address}. <a class="ln" href={mapUrl}>Відкрити на карті</a></dd></div>
+      </dl>
+    </div>
+    <figure class="trip__media">
+      <Pic name="trip-alley" alt="Осіння алея з жовтим листям уздовж озера" sizes="(min-width: 1024px) 40vw, 100vw" />
+      <figcaption>Алея восени</figcaption>
+    </figure>
+  </div>
+</section>

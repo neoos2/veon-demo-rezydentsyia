@@ -1,0 +1,21 @@
+---
+// Responsive client photo: AVIF + WebP srcset from public/img (scripts/optimize-images.mjs), intrinsic width/height.
+import images from "../data/images.json";
+interface Props {
+  name: keyof typeof images;
+  alt: string;
+  sizes: string;
+  eager?: boolean;
+  class?: string;
+}
+const { name, alt, sizes, eager = false, class: cls } = Astro.props;
+const B = import.meta.env.BASE_URL;
+const img = images[name];
+const set = (ext: string) => img.widths.map((w) => `${B}img/${name}-${w}.${ext} ${w}w`).join(", ");
+const fallback = `${B}img/${name}-${img.widths[img.widths.length - 1]}.webp`;
+---
+<picture class={cls}>
+  <source type="image/avif" srcset={set("avif")} sizes={sizes} />
+  <source type="image/webp" srcset={set("webp")} sizes={sizes} />
+  <img src={fallback} alt={alt} width={img.w} height={img.h} loading={eager ? "eager" : "lazy"} decoding="async" fetchpriority={eager ? "high" : undefined} />
+</picture>

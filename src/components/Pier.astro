@@ -1,0 +1,47 @@
+---
+import Pic from "./Pic.astro";
+import FutureLink from "./FutureLink.astro";
+import { mainPhone, emails, soon } from "../data/site";
+---
+<section id="pier" class="pier block" aria-labelledby="pier-title">
+  <div class="container">
+    <div class="pier__head">
+      <h2 id="pier-title">Свято на пірсі</h2>
+      <p>Банкет, день народження чи весільна церемонія — у залі над водою або в кафе.</p>
+    </div>
+    <div class="pier__grid">
+      <figure class="pier__main" data-reveal>
+        <div class="pier__frame"><Pic name="pier-banquet" alt="Банкетний зал на пірсі: довгі накриті столи, за шторами озеро" sizes="(min-width: 1024px) 58vw, 100vw" /></div>
+        <figcaption>Банкетний зал на пірсі</figcaption>
+      </figure>
+      <div class="pier__facts">
+        <dl class="figs">
+          <div><dt>Зал на пірсі</dt><dd><span class="figs__n">102</span> м²</dd></div>
+          <div><dt>Зал, гостей</dt><dd><span class="figs__n">30</span> максимум</dd></div>
+          <div><dt>Кафе, гостей</dt><dd><span class="figs__n">20</span> максимум</dd></div>
+        </dl>
+        <p class="pier__min">Банкет — від 1500 грн з гостя.</p>
+        <ul class="rows rows--tight">
+          <li class="row"><span class="row__n">Весільна церемонія на пірсі</span><span class="row__p">від 3000 грн</span><span class="row__u">2 години залу, 30 стільців, фотосесія на території</span></li>
+          <li class="row"><span class="row__n">Фотосесія на території</span><span class="row__p">від 500 грн</span><span class="row__u">2 години, до 10 осіб; 10–20 осіб — 1000 грн, 20–30 — 2000 грн; фотограф не входить</span></li>
+          <li class="row"><span class="row__n">Посуд і обслуговування</span><span class="row__p">675 грн</span><span class="row__u">набір посуду на 15 осіб; обслуговування — 200 грн, скатертина — 200 грн</span></li>
+        </ul>
+        <div class="pier__contact" data-rec="R-002">
+          <p class="pier__ask">Обговорити свято</p>
+          <a class="btn btn--solid" href={`tel:${mainPhone.tel}`}>Подзвонити</a>
+          <p><span class="k">Тел.:</span> <a class="ln nw" href={`tel:${mainPhone.tel}`}>{mainPhone.label}</a></p>
+          <p><span class="k">E-mail:</span> <a class="ln" href={`mailto:${emails[1]}`}>{emails[1]}</a></p>
+        </div>
+        <p class="pier__links">
+          <FutureLink note={soon} class="fl-arrow">Банкетний зал</FutureLink>
+          <FutureLink note={soon} class="fl-arrow">Святкове меню</FutureLink>
+          <FutureLink note={soon} class="fl-arrow">Меню кафе</FutureLink>
+        </p>
+      </div>
+      <div class="pier__more" data-reveal>
+        <figure><Pic name="pier-wedding" alt="Наречені на пірсі на тлі озера" sizes="(min-width: 1024px) 20vw, 50vw" /><figcaption>Церемонія на пірсі</figcaption></figure>
+        <figure><Pic name="pier-cafe" alt="Святково накритий стіл у залі кафе" sizes="(min-width: 1024px) 20vw, 50vw" /><figcaption>Банкет у кафе</figcaption></figure>
+      </div>
+    </div>
+  </div>
+</section>

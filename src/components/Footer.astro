@@ -1,0 +1,26 @@
+---
+import FutureLink from "./FutureLink.astro";
+import images from "../data/images.json";
+import { telegram, soon } from "../data/site";
+const B = import.meta.env.BASE_URL;
+const year = new Date().getFullYear();
+---
+<footer class="ftr" data-rec="S-R005">
+  <div class="container ftr__grid">
+    <a class="ftr__logo" href="#hero" aria-label="Резиденція — на початок сторінки">
+      <picture>
+        <source type="image/webp" srcset={`${B}img/logo-light.webp`} />
+        <img src={`${B}img/logo-light.png`} alt="Резиденція" width={images["logo-light"].w} height={images["logo-light"].h} decoding="async" />
+      </picture>
+    </a>
+    <ul class="ftr__links">
+      <li><FutureLink note={soon}>Галерея</FutureLink></li>
+      <li><FutureLink note={soon}>Історія місця</FutureLink></li>
+      <li><FutureLink note={soon}>English</FutureLink></li>
+    </ul>
+    <p class="ftr__tg"><span class="k">Telegram:</span> <a class="ln" href={telegram.url}>{telegram.label}</a></p>
+  </div>
+  <div class="container ftr__base">
+    <p>База відпочинку «Резиденція», озеро Супій · {year}</p>
+  </div>
+</footer>

@@ -1,0 +1,33 @@
+---
+import images from "../data/images.json";
+import { mainPhone, telegram } from "../data/site";
+const B = import.meta.env.BASE_URL;
+const wide = images["hero-wide"];
+const tall = images["hero-tall"];
+const set = (name: "hero-wide" | "hero-tall", ext: string) =>
+  images[name].widths.map((w) => `${B}img/${name}-${w}.${ext} ${w}w`).join(", ");
+---
+<section id="hero" class="hero" data-rec="R-001,R-003,GA-R004,W-001,W-002" aria-labelledby="hero-title">
+  <div class="hero__text">
+    <div class="hero__head">
+      <h1 id="hero-title" data-rec="R-005">Доба біля озера Супій, за&nbsp;98&nbsp;км від Києва</h1>
+    </div>
+    <div class="hero__offer" data-rec="R-002,R-003,GA-R002,GA-R004,MA-R005">
+      <p class="price"><span class="price__n">2900</span> <span class="price__u">грн / доба</span> <span class="hero__incl">Котедж на чотирьох зі сніданком, у вихідні й будні однаково.</span></p>
+      <div class="hero__cta">
+        <a class="btn btn--solid nw" href={`tel:${mainPhone.tel}`}>Подзвонити <span class="btn__sub">{mainPhone.label}</span></a>
+        <a class="btn btn--line" href={telegram.url}>Написати в Telegram</a>
+      </div>
+    </div>
+  </div>
+  <figure class="hero__media" data-hero-media>
+    <picture>
+      <source media="(max-width: 767px)" type="image/avif" srcset={set("hero-tall", "avif")} sizes="100vw" width={tall.w} height={tall.h} />
+      <source media="(max-width: 767px)" type="image/webp" srcset={set("hero-tall", "webp")} sizes="100vw" width={tall.w} height={tall.h} />
+      <source type="image/avif" srcset={set("hero-wide", "avif")} sizes="100vw" />
+      <source type="image/webp" srcset={set("hero-wide", "webp")} sizes="100vw" />
+      <img src={`${B}img/hero-wide-1920.webp`} alt="Столики з кріслами на пірсі, за ними озеро Супій до горизонту" width={wide.w} height={wide.h} fetchpriority="high" decoding="async" />
+    </picture>
+    <figcaption>Пірс, озеро Супій</figcaption>
+  </figure>
+</section>
